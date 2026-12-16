@@ -129,7 +129,7 @@ function floorTexture() {
 let crestTex = null;
 function crestTexture() {
   if (!crestTex) {
-    crestTex = new THREE.TextureLoader().load("/brand/suma-crest.png");
+    crestTex = new THREE.TextureLoader().load("/brand/crest.png");
     crestTex.colorSpace = THREE.SRGBColorSpace;
     crestTex.anisotropy = 4;
     crestTex.userData.shared = true;
@@ -306,7 +306,7 @@ function buildRoom(className) {
   banner.rotation.y = Math.PI;
   roomGroup.add(banner);
 
-  // SUMA 校徽挂在门和横幅中间
+  // 校徽（public/brand/crest.png）挂在门和横幅中间
   const crestH = 1.7;
   const crest = mesh(new THREE.PlaneGeometry(crestH * 358 / 512, crestH), new THREE.MeshBasicMaterial({ map: crestTexture(), transparent: true }), { cast: false });
   crest.position.set((layout.doorX + doorW / 2 + 0.9 - bw / 2) / 2, 2.75, backZ - 0.04);

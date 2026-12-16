@@ -1,5 +1,12 @@
 # VERIFY — 点名课室
 
+## 00. 更新：公开仓库、README 截图与部署 SOP（2026-12-16）
+
+- 改动：README 重写（截图、上课 SOP、部署 SOP、换品牌说明）；加 `docs/images/` 7 张截图、`LICENSE`（MIT）、`.nvmrc`；品牌图改成通用名字 `public/brand/logo.png`、`crest.png`，3 个 HTML 和 `screen.js` 跟着改；git 历史压成 1 个 commit 后公开。
+- 检查：`npm test` 全过；`npm run build:client` 成功；本机 wrangler dev 上 `/brand/logo.png`、`/brand/crest.png`、首页都回 200；截图用 Playwright + 本机 Chrome 拍，大屏幕、聊天、随机抽人、积分榜、手机签到与遥控器画面都逐张看过；截图用的测试课室拍完已删除。
+- 部署：Version ID `549a080a-d655-4b7f-8a8f-65b646de5e4b`。线上 checkin.suma.com.my 首页引用新档名，`/brand/logo.png`、`/brand/crest.png`、`/build/screen.js` 都回 200；线上开临时课室 → 签到 → 大屏幕 200 → 用老师 key 删除 → 再查 404。
+- 没做：没有真的照部署 SOP 用另一个 Cloudflare 账号从零跑一次；线上画面这次没截图核对（只改了图档名字）。
+
 ## 0b. 更新：SUMA logo、学生互动、手机版优化、删除课室（2026-12-06）
 
 - 部署 Version ID `978fdc38-25f4-4abb-b80c-3fb9814177d3`（commit「Review fixes: phone polls hand state…」）。
