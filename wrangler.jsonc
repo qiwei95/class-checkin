@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "class-checkin",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "build": { "command": "npm run build:client" },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/s/*", "/j/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "CLASSROOM", "class_name": "Classroom" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Classroom"] }],
+  "routes": [{ "pattern": "checkin.suma.com.my", "custom_domain": true }],
+  "observability": { "enabled": true }
+}

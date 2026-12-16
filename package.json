@@ -1,0 +1,22 @@
+{
+  "name": "class-checkin",
+  "version": "1.0.0",
+  "description": "扫码签到，3D 小人走进课室坐下",
+  "scripts": {
+    "build:client": "esbuild src/client/screen.js src/client/join.js src/client/home.js --bundle --minify --format=esm --target=es2020 --outdir=public/build",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "wrangler": "^4.171.0"
+  },
+  "private": true,
+  "type": "module"
+}

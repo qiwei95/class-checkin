@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>点名课室</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="screen">
+  <canvas id="scene"></canvas>
+
+  <header class="hud">
+    <div class="title-card">
+      <img class="hud-logo" src="/brand/suma-college-logo.png" alt="SUMA College" width="720" height="246" />
+      <div id="class-name" class="class-name">…</div>
+      <div class="sub"><span id="date"></span><span id="live" class="live off"><i></i><span id="live-text" data-i18n="scr.connecting">连线中…</span></span></div>
+    </div>
+    <div class="count-card">
+      <div class="count-label" data-i18n="scr.arrived">已到</div>
+      <div class="count-num"><span id="count">0</span><small>/ <span id="capacity">0</span></small></div>
+    </div>
+    <button id="hands" class="hands-chip" hidden>🙋 <b id="hands-n">0</b></button>
+  </header>
+
+  <aside class="qr-card">
+    <div class="qr-title"><svg class="ic" aria-hidden="true"><use href="/icons.svg#smartphone"/></svg><span data-i18n="scr.scan">扫码签到</span></div>
+    <div class="qr-en" data-i18n="scr.scanSub">Scan to check in</div>
+    <canvas id="qr"></canvas>
+    <div class="qr-code"><span data-i18n="scr.code">课室代码</span> <b id="code"></b></div>
+    <div id="join-url" class="qr-url"></div>
+  </aside>
+
+  <div id="toasts" class="toasts"></div>
+
+  <section id="board" class="board" hidden aria-labelledby="board-h">
+    <div class="board-head"><b id="board-h" data-i18n="pts.board">🏆 积分榜</b><button id="board-close" type="button" class="chat-icon" title="关闭" aria-label="关闭" data-i18n-title="close" data-i18n-label="close"><svg class="ic" aria-hidden="true"><use href="/icons.svg#x"/></svg></button></div>
+    <ol id="board-list" class="board-list"></ol>
+    <div class="board-foot admin-only">
+      <button id="board-all" type="button" data-i18n="pts.allPlus">全班 +1</button>
+      <button id="board-reset" type="button" data-i18n="pts.reset">清零</button>
+    </div>
+  </section>
+
+  <div id="pp" class="pp" hidden role="dialog" aria-labelledby="pp-name">
+    <div class="pp-head"><b id="pp-name"></b><span id="pp-pts" class="pp-pts"></span><button id="pp-close" type="button" class="chat-icon" title="关闭" aria-label="关闭" data-i18n-title="close" data-i18n-label="close"><svg class="ic" aria-hidden="true"><use href="/icons.svg#x"/></svg></button></div>
+    <div class="pp-btns">
+      <button type="button" data-d="1" class="plus">+1</button>
+      <button type="button" data-d="2" class="plus">+2</button>
+      <button type="button" data-d="5" class="plus">+5</button>
+      <button type="button" data-d="-1" class="minus">−1</button>
+    </div>
+  </div>
+
+  <section id="timer-panel" class="timer-panel" hidden aria-label="设定计时器" data-i18n-label="tm.panel">
+    <div class="tp-head"><b><svg class="ic" aria-hidden="true"><use href="/icons.svg#timer"/></svg><span data-i18n="tm.title">计时器</span></b><button id="tp-close" type="button" aria-label="关闭" data-i18n-label="close"><svg class="ic" aria-hidden="true"><use href="/icons.svg#x"/></svg></button></div>
+    <p class="tp-tip" data-i18n="tm.tip">学生做活动时，倒数给他们看。时间到会响铃。</p>
+    <div class="tp-presets">
+      <button type="button" data-min="1">1<small data-i18n="min">分钟</small></button>
+      <button type="button" data-min="3">3<small data-i18n="min">分钟</small></button>
+      <button type="button" data-min="5">5<small data-i18n="min">分钟</small></button>
+      <button type="button" data-min="10">10<small data-i18n="min">分钟</small></button>
+      <button type="button" data-min="15">15<small data-i18n="min">分钟</small></button>
+      <button type="button" data-min="20">20<small data-i18n="min">分钟</small></button>
+    </div>
+    <form id="tp-form" class="tp-custom">
+      <label for="tp-min" data-i18n="tm.custom">自己设定</label>
+      <input id="tp-min" type="number" min="1" max="180" step="1" value="8" inputmode="numeric" />
+      <span data-i18n="min">分钟</span>
+      <button class="primary" type="submit" data-i18n="tm.start">开始</button>
+    </form>
+  </section>
+
+  <div id="timer" class="timer" hidden role="timer">
+    <div class="tm-head"><span id="tm-label" class="tm-label">剩下时间</span><button id="tm-big" type="button" class="tm-icon" title="放大 / 缩小" aria-label="放大或缩小计时器" data-i18n-title="tm.big" data-i18n-label="tm.big"><svg class="ic" aria-hidden="true"><use href="/icons.svg#maximize"/></svg></button></div>
+    <div id="tm-time" class="tm-time">00:00</div>
+    <div class="tm-track"><i id="tm-bar"></i></div>
+    <div class="tm-ctrl">
+      <button id="tm-pause" type="button" title="暂停" aria-label="暂停"><svg class="ic p-ic" aria-hidden="true"><use href="/icons.svg#pause"/></svg><svg class="ic r-ic" aria-hidden="true"><use href="/icons.svg#play"/></svg></button>
+      <button id="tm-plus" type="button" title="多加 1 分钟" data-i18n-title="tm.plusTitle" data-i18n="tm.plus">+1 分钟</button>
+      <button id="tm-stop" type="button" title="关掉计时器" aria-label="关掉计时器" data-i18n-title="tm.stop" data-i18n-label="tm.stop"><svg class="ic" aria-hidden="true"><use href="/icons.svg#x"/></svg></button>
+    </div>
+  </div>
+
+  <nav class="toolbar" aria-label="工具" data-i18n-label="scr.tools">
+    <button id="btn-pick" title="随机抽一个人（键盘 P）" aria-label="随机抽一个人" data-i18n-title="scr.pick" data-i18n-label="scr.pickL"><svg class="ic" aria-hidden="true"><use href="/icons.svg#shuffle"/></svg></button>
+    <button id="btn-timer" title="计时器（键盘 T）" aria-label="计时器" data-i18n-title="scr.timer" data-i18n-label="scr.timerL" aria-controls="timer-panel" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="/icons.svg#timer"/></svg></button>
+    <button id="btn-chat" class="chat-btn" title="课室聊天（键盘 C）" aria-label="课室聊天" data-i18n-title="scr.chat" data-i18n-label="scr.chatL" aria-controls="chat-panel" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="/icons.svg#chat"/></svg><i id="chat-badge" class="badge" hidden>0</i></button>
+    <button id="btn-board" title="积分榜（键盘 L）" aria-label="积分榜" data-i18n-title="pts.boardKey" data-i18n-label="pts.board" aria-controls="board" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="/icons.svg#trophy"/></svg></button>
+    <button id="btn-sound" title="开音效" aria-label="开音效" aria-pressed="false"><svg class="ic off-ic" aria-hidden="true"><use href="/icons.svg#sound-off"/></svg><svg class="ic on-ic" aria-hidden="true"><use href="/icons.svg#sound-on"/></svg></button>
+    <button id="btn-qr" title="放大 / 缩小 QR" aria-label="放大或缩小 QR code" data-i18n-title="scr.qr" data-i18n-label="scr.qr"><svg class="ic" aria-hidden="true"><use href="/icons.svg#qr"/></svg></button>
+    <button id="btn-list" title="签到名单" aria-label="签到名单" data-i18n-title="scr.list" data-i18n-label="scr.list" aria-controls="drawer" aria-expanded="false"><svg class="ic" aria-hidden="true"><use href="/icons.svg#users"/></svg></button>
+    <button id="btn-csv" class="admin-only" title="下载名单 CSV" aria-label="下载名单 CSV" data-i18n-title="scr.csv" data-i18n-label="scr.csv"><svg class="ic" aria-hidden="true"><use href="/icons.svg#download"/></svg></button>
+    <button id="btn-link" class="admin-only" title="复制老师链接" aria-label="复制老师链接" data-i18n-title="scr.link" data-i18n-label="scr.link"><svg class="ic" aria-hidden="true"><use href="/icons.svg#link"/></svg></button>
+    <button id="btn-lang" class="admin-only lang-btn" title="切换语言（中文 / English）" aria-label="切换语言（中文 / English）" data-i18n-title="scr.lang" data-i18n-label="scr.lang"><span data-i18n="lang.short">EN</span></button>
+    <button id="btn-full" title="全屏" aria-label="全屏" data-i18n-title="scr.full" data-i18n-label="scr.full"><svg class="ic" aria-hidden="true"><use href="/icons.svg#maximize"/></svg></button>
+  </nav>
+
+  <section id="chat-panel" class="chat-panel" hidden aria-labelledby="chat-h">
+    <div class="chat-head">
+      <svg class="ic" aria-hidden="true"><use href="/icons.svg#chat"/></svg><b id="chat-h" data-i18n="chat.title">课室聊天</b>
+      <i id="chat-live" class="chat-dot off" aria-hidden="true"></i>
+      <span class="chat-tools">
+        <button id="chat-mode" type="button" class="admin-only chat-icon" aria-pressed="false"><svg class="ic p-ic" aria-hidden="true"><use href="/icons.svg#pause"/></svg><svg class="ic r-ic" aria-hidden="true"><use href="/icons.svg#play"/></svg></button>
+        <button id="chat-clear" type="button" class="admin-only chat-icon" title="清空聊天" aria-label="清空聊天" data-i18n-title="chat.clear" data-i18n-label="chat.clear"><svg class="ic" aria-hidden="true"><use href="/icons.svg#trash"/></svg></button>
+        <button id="chat-close" type="button" class="chat-icon" title="关闭" aria-label="关闭" data-i18n-title="close" data-i18n-label="close"><svg class="ic" aria-hidden="true"><use href="/icons.svg#x"/></svg></button>
+      </span>
+    </div>
+    <p id="chat-off" class="chat-off" hidden data-i18n="chat.paused">聊天已暂停，学生暂时不能发言。</p>
+    <ol id="chat-list" class="chat-list" aria-live="polite"></ol>
+    <form id="chat-form" class="chat-form admin-only" autocomplete="off">
+      <label for="chat-input" class="sr-only" data-i18n="chat.teacherPh">以老师身份说话…</label>
+      <input id="chat-input" maxlength="140" placeholder="以老师身份说话…" data-i18n-ph="chat.teacherPh" autocomplete="off" />
+      <button id="chat-send" type="submit" title="发送" aria-label="发送" data-i18n-title="chat.send" data-i18n-label="chat.send"><svg class="ic" aria-hidden="true"><use href="/icons.svg#send"/></svg></button>
+    </form>
+  </section>
+
+  <section id="drawer" class="drawer" aria-label="签到名单" data-i18n-label="scr.list">
+    <div class="drawer-head"><b data-i18n="scr.list">签到名单</b><button id="drawer-close" aria-label="关闭名单" data-i18n-label="scr.closeList"><svg class="ic" aria-hidden="true"><use href="/icons.svg#x"/></svg></button></div>
+    <ol id="list"></ol>
+    <div class="drawer-mid"><button id="btn-all-home" class="ghost" hidden data-i18n="scr.allHome">🪑 全部回座位</button></div>
+    <div class="drawer-foot admin-only">
+      <p class="drawer-note" data-i18n="scr.note">点 ✕ 可以把乱填的名字移出课室。</p>
+      <button id="btn-all-down" class="ghost" hidden data-i18n="scr.allDown">🙋 全部放下手</button>
+      <button id="btn-delete" class="danger"><svg class="ic" aria-hidden="true"><use href="/icons.svg#trash"/></svg><span data-i18n="scr.delete">结束课室并删除资料</span></button>
+    </div>
+  </section>
+
+  <div id="spot" class="spot" hidden>
+    <div class="spot-card"><div id="spot-title" class="spot-title"></div><div id="spot-name" class="spot-name"></div><div id="spot-pts" class="spot-pts admin-only"><button type="button" data-d="1">+1 ★</button><button type="button" data-d="3">+3 ★</button><button type="button" data-d="5">+5 ★</button></div><div class="spot-hint" data-i18n="scr.clickClose">点一下关闭</div></div>
+  </div>
+
+  <div id="fatal" class="fatal" hidden>
+    <div class="fatal-card"><div class="big">🙈</div><p></p><a href="/" data-i18n="scr.home">回首页开新课室</a></div>
+  </div>
+
+  <script type="module" src="/build/screen.js"></script>
+</body>
+</html>

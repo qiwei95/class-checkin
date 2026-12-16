@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#ffe9d6" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>签到 · 点名课室</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/brand/suma-crest.png" />
+  <meta name="color-scheme" content="light" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="join">
+  <main class="phone">
+    <header class="brand-bar"><img src="/brand/suma-college-logo.png" alt="SUMA College" width="720" height="246" /></header>
+
+    <div id="loading" class="card center"><div class="big spin">🏫</div><p data-i18n="join.loading">打开课室中…</p></div>
+
+    <form id="form" class="card" hidden autocomplete="off" novalidate>
+      <div class="form-top">
+        <div id="avatar" class="avatar"></div>
+        <div class="form-title">
+          <div class="hello" data-i18n="join.hello">欢迎来到</div>
+          <h1 id="class-name"></h1>
+        </div>
+      </div>
+
+      <label class="field">
+        <span><span data-i18n="join.name">你的名字</span> <em data-i18n="join.nameSub">Your name</em></span>
+        <input id="name" name="name" maxlength="24" required placeholder="例如：陈小明 / Aisyah" data-i18n-ph="join.namePh" enterkeyhint="go" autocomplete="off" autocorrect="off" spellcheck="false" />
+      </label>
+
+      <div class="looks">
+        <div class="picker">
+          <span data-i18n="join.style">发型</span>
+          <div id="pick-style" class="chips"></div>
+        </div>
+        <div class="picker">
+          <span data-i18n="join.hair">发色</span>
+          <div id="pick-hair" class="swatches"></div>
+        </div>
+        <div class="picker">
+          <span data-i18n="join.skin">肤色</span>
+          <div id="pick-skin" class="swatches"></div>
+        </div>
+        <div class="picker">
+          <span data-i18n="join.shirt">衣服</span>
+          <div id="pick-shirt" class="swatches"></div>
+        </div>
+        <button type="button" id="dice" class="ghost"><svg class="ic" aria-hidden="true"><use href="/icons.svg#shuffle"/></svg><span data-i18n="join.dice">随机造型</span></button>
+      </div>
+
+      <div class="submit-bar">
+        <p id="err" class="err" role="alert"></p>
+        <button id="submit" class="primary" type="submit"><span id="submit-text" data-i18n="join.submit">走进课室</span><svg class="ic" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg></button>
+      </div>
+    </form>
+
+    <section id="done" class="card" hidden>
+      <div class="me">
+        <div id="done-avatar" class="avatar bounce"></div>
+        <div class="me-text">
+          <div class="ok-badge" data-i18n="join.checked">✅ 已签到</div>
+          <h1 id="done-name"></h1>
+          <div id="seat-line" class="seat-line"></div>
+          <div id="my-points" class="my-points" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <p class="remote-tip" data-i18n="join.remoteTip">按一下，大屏幕上的你就会动 👇</p>
+      <div class="actions">
+        <button data-kind="wave"><span>👋</span><b data-i18n="join.wave">挥手</b></button>
+        <button data-kind="hand" id="btn-hand"><span>🙋</span><b id="hand-label">举手</b></button>
+        <button data-kind="jump"><span>🦘</span><b data-i18n="join.jump">跳一跳</b></button>
+        <button data-kind="dance"><span>💃</span><b data-i18n="join.dance">转圈圈</b></button>
+      </div>
+      <div class="emojis">
+        <button data-kind="heart" aria-label="爱心" data-i18n-label="join.heart">❤️</button>
+        <button data-kind="laugh" aria-label="笑" data-i18n-label="join.laugh">😂</button>
+        <button data-kind="like" aria-label="赞" data-i18n-label="join.like">👍</button>
+        <button data-kind="party" aria-label="庆祝" data-i18n-label="join.party">🎉</button>
+        <button data-kind="wow" aria-label="哇" data-i18n-label="join.wow">😮</button>
+        <button data-kind="think" aria-label="想一想" data-i18n-label="join.think">🤔</button>
+      </div>
+      <p id="react-msg" class="react-msg" aria-live="polite"></p>
+
+      <section class="walk-box" aria-labelledby="walk-h">
+        <div class="walk-head"><b id="walk-h" data-i18n="walk.title">🕹️ 在课室里走一走</b><span class="walk-tip" data-i18n="walk.tip">按住圆圈拖，大屏幕上的你就会走</span></div>
+        <div class="walk-row">
+          <div id="stick" class="stick" role="application" aria-label="摇杆" data-i18n-label="walk.stick"><i id="knob" class="knob"></i></div>
+          <button id="btn-home" type="button" class="home-btn"><span>🪑</span><b data-i18n="walk.home">回座位</b></button>
+        </div>
+      </section>
+
+      <section class="chat-box" aria-labelledby="chat-h">
+        <div class="chat-head"><svg class="ic" aria-hidden="true"><use href="/icons.svg#chat"/></svg><b id="chat-h" data-i18n="chat.title">课室聊天</b><i id="chat-live" class="chat-dot off" aria-hidden="true"></i></div>
+        <ol id="chat-list" class="chat-list" aria-live="polite"></ol>
+        <p id="chat-off" class="chat-off" hidden data-i18n="chat.off">老师暂时关了聊天</p>
+        <form id="chat-form" class="chat-form" autocomplete="off">
+          <label for="chat-input" class="sr-only" data-i18n="chat.ph">说点什么…</label>
+          <input id="chat-input" maxlength="140" placeholder="说点什么…" data-i18n-ph="chat.ph" enterkeyhint="send" autocomplete="off" />
+          <button id="chat-send" type="submit" title="发送" aria-label="发送" data-i18n-title="chat.send" data-i18n-label="chat.send"><svg class="ic" aria-hidden="true"><use href="/icons.svg#send"/></svg></button>
+        </form>
+        <p id="chat-err" class="err" role="alert"></p>
+      </section>
+      <button id="edit" class="ghost small"><svg class="ic" aria-hidden="true"><use href="/icons.svg#pencil"/></svg><span data-i18n="join.edit">改名字 / 换造型</span></button>
+    </section>
+
+    <div id="missing" class="card center" hidden>
+      <div class="big">🙈</div>
+      <h1 id="missing-title" data-i18n="join.missingTitle">找不到课室</h1>
+      <p id="missing-text" data-i18n="join.missingText">QR code 可能过期了，或代码打错。请问问老师。</p>
+    </div>
+  </main>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+  <div id="floaties" class="floaties" aria-hidden="true"></div>
+  <script type="module" src="/build/join.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ffe9d6" />
+  <title>点名课室 · 扫码签到，小人走进课室</title>
+  <meta name="description" content="学生扫 QR code 填名字，大屏幕上就有 3D 小人走进课室坐下。" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/brand/suma-crest.png" />
+  <meta name="color-scheme" content="light" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="home">
+  <button id="lang-toggle" type="button" class="lang-toggle" data-i18n-label="lang.switch"><svg class="ic" aria-hidden="true"><use href="/icons.svg#globe"/></svg><span data-i18n="lang.short">EN</span></button>
+  <main class="home-wrap">
+    <div class="hero">
+      <img class="hero-logo" src="/brand/suma-college-logo.png" alt="SUMA College" width="720" height="246" />
+      <div class="hero-kids" id="hero-kids"></div>
+      <h1 data-i18n="appName">点名课室</h1>
+      <p data-i18n-html="home.lead">学生扫 QR code、填名字，大屏幕上就有一个小人<b>走进课室、找位子坐下</b>。</p>
+    </div>
+
+    <form id="create" class="card">
+      <h2 data-i18n="home.create">开一间新课室</h2>
+      <label class="field">
+        <span data-i18n="home.cname">课名 / 班级</span>
+        <input id="cname" maxlength="40" required placeholder="例如：AI 实战班 · 第 3 课" data-i18n-ph="home.cnamePh" />
+      </label>
+      <label class="field">
+        <span data-i18n="home.cap">大概几个学生？</span>
+        <input id="cap" type="number" min="6" max="120" value="30" inputmode="numeric" />
+        <small data-i18n="home.capHint">决定课室摆几张桌子，超过也会自动加桌子。</small>
+      </label>
+      <div class="field">
+        <span id="clang-label" data-i18n="home.clang">上课语言</span>
+        <div class="seg" role="radiogroup" aria-labelledby="clang-label">
+          <label><input type="radio" name="clang" value="zh" /><span>中文</span></label>
+          <label><input type="radio" name="clang" value="en" /><span>English</span></label>
+        </div>
+        <small data-i18n="home.clangHint">大屏幕和学生手机都用这个语言，之后也可以在大屏幕上切换。</small>
+      </div>
+      <p id="err" class="err" role="alert"></p>
+      <button id="create-btn" class="primary" type="submit"><span data-i18n="home.createBtn">开课室</span><svg class="ic" aria-hidden="true"><use href="/icons.svg#arrow-right"/></svg></button>
+      <p class="tip" data-i18n="home.createTip">开好后用电脑接投影或大电视打开，学生扫画面上的 QR code 就行。</p>
+    </form>
+
+    <section id="recent-wrap" class="card" hidden>
+      <h2 data-i18n="home.recent">我开过的课室</h2>
+      <ul id="recent" class="recent"></ul>
+    </section>
+
+    <form id="join" class="card slim">
+      <h2 data-i18n="home.student">我是学生</h2>
+      <label class="sr-only" for="jcode" data-i18n="home.code">课室代码</label>
+      <div class="row">
+        <input id="jcode" maxlength="6" placeholder="6 位课室代码" data-i18n-ph="home.codePh" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="jerr" />
+        <button class="primary" type="submit" data-i18n="home.go">去签到</button>
+      </div>
+      <p id="jerr" class="err" role="alert"></p>
+      <p class="tip" data-i18n="home.codeTip">一般直接扫大屏幕上的 QR code 就行，不用打代码。</p>
+    </form>
+  </main>
+  <script type="module" src="/build/home.js"></script>
+</body>
+</html>
